@@ -1,0 +1,32 @@
+name: University Website CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check website file
+        run: |
+          test -f index.html
+          grep -qi "<html" index.html
+          grep -qi "</html>" index.html
+
+  test:
+    name: Run Website Tests
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test website content
+        run: |
+          grep -qi "University Portal" index.html
+          grep -qi "Department of Computer Science" index.html
+          echo "All tests passed"
